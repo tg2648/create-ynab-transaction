@@ -1,9 +1,15 @@
 # create-ynab-transaction
 
+Install dependencies with [uv](https://docs.astral.sh/uv/):
+
+```sh
+uv sync
+```
+
 Run function locally:
 
 ```sh
-functions_framework --target process_request --debug
+uv run functions-framework --target process_request --debug
 ```
 
 Test using curl:
@@ -19,6 +25,12 @@ curl localhost:8080 \
         "merchant":"Key Food",
         "date":"2025-08-09T21:26:45-04:00"
       }'
+```
+
+Add a dependency with `uv add <package>`. Cloud Functions deploys from `requirements.txt`, so regenerate it after any dependency change:
+
+```sh
+uv export --no-dev --no-hashes -o requirements.txt
 ```
 
 Setup gcp auth:
