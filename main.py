@@ -87,17 +87,6 @@ def get_account_id_from_card_name(card_name: str) -> str:
     raise ValueError(f"Account ID not found for card: {card_name}")
 
 
-def get_category_id_from_merchant_name(merchant_name: str) -> str | None:
-    """
-    Return the category ID associated with the given merchant name or None if not found
-    """
-    for merchant in ynab_secrets.get("merchants", []):
-        if merchant.get("name") == merchant_name:
-            return merchant.get("category_id")
-
-    return None
-
-
 def parse_transaction(transactionDto: TransactionPostDto) -> ynab.NewTransaction:
     transaction = ynab.NewTransaction(
         account_id=get_account_id_from_card_name(transactionDto.card),
@@ -141,19 +130,19 @@ def process_request(request: flask.Request) -> flask.Response:
 
     try:
         transactionDto = TransactionPostDto(**data)
-    except Exception:
+    except Exception:  # noqa: BLE001
         print(f"Failed to parse request data: {data}")
         return make_response("Bad Request: Invalid request format.", 400)
 
     try:
         transaction = parse_transaction(transactionDto)
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         print(f"Failed to parse transaction: {transactionDto}")
         return make_response(f"Bad Request: {e}", 400)
 
     try:
         post_transaction(api_client=api_client, transaction=transaction)
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         print(f"YNAB API Error: {e}")
         return make_response("Unable to Post Transaction", 500)
 

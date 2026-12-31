@@ -35,8 +35,7 @@ All YNAB settings come from one JSON blob:
 {
   "access_token": "...",
   "budget_id": "...",
-  "accounts": [{"name": "<card name>", "id": "<ynab account id>"}],
-  "merchants": [{"name": "<merchant>", "category_id": "<ynab category id>"}]
+  "accounts": [{"name": "<card name>", "id": "<ynab account id>"}]
 }
 ```
 
