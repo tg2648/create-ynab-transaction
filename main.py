@@ -42,11 +42,13 @@ def get_secret(secret_id: str, project_id: str, version: str = "latest") -> str:
 load_dotenv()
 
 project_id = os.environ.get("GCP_PROJECT_ID", "")
-ynab_secrets_raw = os.environ.get("YNAB_SECRETS", get_secret("ynab", project_id))
+ynab_secrets_raw = os.environ.get(
+    "YNAB_SECRETS", get_secret("ynab", project_id))
 ynab_secrets = json.loads(ynab_secrets_raw)
 
 BUDGET_ID = ynab_secrets.get("budget_id", "")
-ynab_config = ynab.Configuration(access_token=ynab_secrets.get("access_token", ""))
+ynab_config = ynab.Configuration(
+    access_token=ynab_secrets.get("access_token", ""))
 api_client = ynab.ApiClient(ynab_config)
 
 
@@ -102,7 +104,6 @@ def parse_transaction(transactionDto: TransactionPostDto) -> ynab.NewTransaction
         date=parse_date(transactionDto.date),
         amount=-1 * parse_amount(transactionDto.amount),
         payee_name=transactionDto.merchant,
-        category_id=get_category_id_from_merchant_name(transactionDto.merchant),
     )
 
     return transaction
@@ -156,11 +157,4 @@ def process_request(request: flask.Request) -> flask.Response:
         print(f"YNAB API Error: {e}")
         return make_response("Unable to Post Transaction", 500)
 
-    if not transaction.category_id:
-        msg = f"{transactionDto.merchant} needs to be categorized"
-        print(msg)
-        resp = make_response(f"Transaction Posted. {msg}", 200)
-    else:
-        resp = make_response("Transaction Posted", 200)
-
-    return resp
+    return make_response("Transaction Posted", 200)
