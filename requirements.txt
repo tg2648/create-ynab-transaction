@@ -2,6 +2,8 @@
 #    uv export --no-dev --no-hashes -o requirements.txt
 annotated-types==0.9.0
     # via pydantic
+anyio==4.17.0
+    # via starlette
 blinker==1.9.0
     # via flask
 certifi==2026.11.20
@@ -14,7 +16,8 @@ click==8.5.1
     # via
     #   flask
     #   functions-framework
-cloudevents==1.13.0
+    #   uvicorn
+cloudevents==1.12.0
     # via functions-framework
 cryptography==51.0.1
     # via google-auth
@@ -22,7 +25,7 @@ deprecation==2.1.0
     # via cloudevents
 flask==3.1.3
     # via functions-framework
-functions-framework==3.5.0
+functions-framework==3.10.3
     # via create-ynab-transaction
 google-api-core==2.46.2
     # via google-cloud-secret-manager
@@ -47,10 +50,16 @@ grpcio==1.86.1
     #   grpcio-status
 grpcio-status==1.86.1
     # via google-api-core
-gunicorn==27.0.1 ; sys_platform != 'win32'
-    # via functions-framework
+gunicorn==27.0.1
+    # via
+    #   functions-framework
+    #   uvicorn-worker
+h11==0.16.0
+    # via uvicorn
 idna==3.22
-    # via requests
+    # via
+    #   anyio
+    #   requests
 itsdangerous==2.2.0
     # via flask
 jinja2==3.1.6
@@ -92,6 +101,8 @@ python-dotenv==1.1.1
     # via create-ynab-transaction
 requests==2.34.2
     # via google-api-core
+starlette==1.11.2
+    # via functions-framework
 typing-extensions==4.16.0
     # via
     #   grpcio
@@ -108,9 +119,17 @@ urllib3==2.8.1
     # via
     #   requests
     #   ynab
+uvicorn==0.58.0
+    # via
+    #   functions-framework
+    #   uvicorn-worker
+uvicorn-worker==0.4.0
+    # via functions-framework
 watchdog==7.1.1
     # via functions-framework
 werkzeug==3.1.9
-    # via flask
+    # via
+    #   flask
+    #   functions-framework
 ynab==1.8.0
     # via create-ynab-transaction
